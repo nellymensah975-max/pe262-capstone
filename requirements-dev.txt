@@ -1,0 +1,4 @@
+# Development-only dependencies. The deployed app needs requirements.txt alone.
+-r requirements.txt
+pytest>=8.0
+reportlab>=4.0
