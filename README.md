@@ -6,8 +6,8 @@ A working toolkit for pipeline hydraulics, thermal analysis and reservoir-data
 screening. Every number it produces comes from an equation stated on the page,
 with its assumptions and limits of validity declared alongside.
 
-**Live app:** _<paste your Streamlit Community Cloud URL here after deploying>_
-**Repository:** _<paste your GitHub URL here>_
+**Live app:** _<paste your Streamlit Community Cloud URL here after deploying>_  
+**Repository:** <https://github.com/nellymensah975-max/pe262-capstone>
 
 ---
 
@@ -79,7 +79,7 @@ Kozeny–Carman-style log-linear porosity–permeability trend (see
 ## Running it locally
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/nellymensah975-max/pe262-capstone.git
 cd pe262-capstone
 pip install -r requirements.txt
 streamlit run app.py

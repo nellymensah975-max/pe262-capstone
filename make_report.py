@@ -37,8 +37,8 @@ A = story.append
 A(Paragraph("Developer Report &mdash; Fluid Flow &amp; Heat Transfer Engineering Suite", S["title"]))
 A(Paragraph("PE 262 Capstone Project &nbsp;&bull;&nbsp; Felix Gyamfi &nbsp;&bull;&nbsp; August 2026", S["sub"]))
 A(Paragraph("Live app: <font color='#1d4ed8'>&lt;Streamlit Cloud URL&gt;</font> &nbsp;&bull;&nbsp; "
-            "Repository: <font color='#1d4ed8'>&lt;GitHub URL&gt;</font> &nbsp;&bull;&nbsp; "
-            "130 automated tests passing", S["sub"]))
+            "Repository: <font color='#1d4ed8'>github.com/nellymensah975-max/pe262-capstone</font>"
+            " &nbsp;&bull;&nbsp; 130 automated tests passing", S["sub"]))
 A(Spacer(1, 3))
 
 # ---------------- Insight ----------------
