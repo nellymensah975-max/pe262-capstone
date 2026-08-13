@@ -1,7 +1,7 @@
 # Developer Report
 
 **Fluid Flow & Heat Transfer Engineering Suite** — PE 262 Capstone
-Felix Gyamfi · August 2026
+Nelly Mensah · August 2026
 
 **Live app:** _<Streamlit Community Cloud URL>_ · **Repository:** _<GitHub URL>_
 

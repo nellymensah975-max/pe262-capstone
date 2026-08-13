@@ -122,7 +122,7 @@ pe262-capstone/
 ├── test_engineering.py                     83 physics tests
 ├── test_app.py                             47 interface tests
 ├── requirements.txt
-├── AI_USAGE.md                             Documented AI assistance, verification, corrections
+├── AI_USAGE.md                             AI disclosure, independent verification, corrections
 ├── DEVELOPER_REPORT.md                     Source of the one-page submission PDF
 └── .streamlit/config.toml                  Theme
 ```
@@ -223,5 +223,9 @@ air will really cool faster than predicted because radiation is not modelled.
 
 ## Author
 
-PE 262 — Computing & Software Engineering. Capstone project, 20 marks.
-AI assistance is documented in [`AI_USAGE.md`](AI_USAGE.md).
+Nelly Mensah — PE 262, Computing & Software Engineering. Capstone project, 20 marks.
+
+This application was substantially AI-generated and then verified against
+hand-worked examples, analytical limits and independent numerical solutions.
+The full disclosure, including three errors found and corrected, is in
+[`AI_USAGE.md`](AI_USAGE.md).

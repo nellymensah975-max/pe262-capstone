@@ -35,7 +35,7 @@ story = []
 A = story.append
 
 A(Paragraph("Developer Report &mdash; Fluid Flow &amp; Heat Transfer Engineering Suite", S["title"]))
-A(Paragraph("PE 262 Capstone Project &nbsp;&bull;&nbsp; Felix Gyamfi &nbsp;&bull;&nbsp; August 2026", S["sub"]))
+A(Paragraph("PE 262 Capstone Project &nbsp;&bull;&nbsp; Nelly Mensah &nbsp;&bull;&nbsp; August 2026", S["sub"]))
 A(Paragraph("Live app: <font color='#1d4ed8'>&lt;Streamlit Cloud URL&gt;</font> &nbsp;&bull;&nbsp; "
             "Repository: <font color='#1d4ed8'>github.com/nellymensah975-max/pe262-capstone</font>"
             " &nbsp;&bull;&nbsp; 130 automated tests passing", S["sub"]))
@@ -149,8 +149,9 @@ A(Paragraph(
     S["b"]))
 
 A(Paragraph(
-    "All calculations verified against hand-worked examples, analytical limits and independent numerical "
-    "solutions. AI assistance and its three corrections are documented in AI_USAGE.md.", S["foot"]))
+    "This application was substantially AI-generated, then verified against hand-worked examples, "
+    "analytical limits and independent numerical solutions. The full disclosure, including three errors "
+    "found and corrected, is in AI_USAGE.md.", S["foot"]))
 
 
 def decorate(canvas, doc):
@@ -167,7 +168,7 @@ doc = BaseDocTemplate("PE262_Developer_Report.pdf", pagesize=A4,
                       leftMargin=15*mm, rightMargin=15*mm,
                       topMargin=16*mm, bottomMargin=12*mm,
                       title="PE 262 Capstone - Developer Report",
-                      author="Felix Gyamfi")
+                      author="Nelly Mensah")
 frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="f")
 doc.addPageTemplates([PageTemplate(id="p", frames=[frame], onPage=decorate)])
 doc.build(story)
