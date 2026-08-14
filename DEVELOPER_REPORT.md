@@ -3,7 +3,7 @@
 **Fluid Flow & Heat Transfer Engineering Suite** — PE 262 Capstone
 Nelly Mensah · August 2026
 
-**Live app:** _<Streamlit Community Cloud URL>_ · **Repository:** _<GitHub URL>_
+**Live app:** <https://pe262-capstone-bxcnry5sscmappskwc8xrvy.streamlit.app/> · **Repository:** <https://github.com/nellymensah975-max/pe262-capstone>
 
 ---
 

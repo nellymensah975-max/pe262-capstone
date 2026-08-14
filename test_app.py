@@ -37,6 +37,25 @@ from dataio import (
 TIMEOUT = 60
 
 
+def header_text(app: AppTest) -> str:
+    """Concatenate the page's markdown so the styled header can be asserted on.
+
+    The pages render their title through :func:`theme.page_header`, which emits
+    styled HTML rather than ``st.title``, so ``app.title`` is empty by design.
+
+    Parameters
+    ----------
+    app : streamlit.testing.v1.AppTest
+        A page that has already been run.
+
+    Returns
+    -------
+    str
+        All markdown emitted by the page, joined into one string.
+    """
+    return "\n".join(element.value for element in app.markdown)
+
+
 def run(path: str) -> AppTest:
     """Execute a page headlessly and assert it raised no exception.
 
@@ -66,11 +85,17 @@ class TestHomePage:
 
     def test_renders_without_error(self):
         app = run("app.py")
-        assert app.title[0].value.startswith("Fluid Flow & Heat Transfer")
+        assert "Fluid Flow &amp; Heat Transfer" in header_text(app)
 
     def test_shows_the_governing_equations(self):
         app = run("app.py")
         assert len(app.latex) >= 6
+
+    def test_shows_the_module_cards(self):
+        """All three module cards must render in the styled layout."""
+        text = header_text(run("app.py"))
+        for module in ("Module A", "Module B", "Module C"):
+            assert module in text
 
 
 # ===========================================================================
@@ -85,7 +110,9 @@ class TestPipeFlowPage:
 
     def test_renders_with_defaults(self):
         app = run(self.PATH)
-        assert app.title[0].value.startswith("🔧 Module A")
+        text = header_text(app)
+        assert "Pipe Flow Analyser" in text
+        assert "Module A" in text
 
     def test_produces_the_expected_default_results(self):
         """Defaults are water, 100 mm × 100 m steel, 20 L/s — the hand-worked case.
@@ -221,7 +248,9 @@ class TestHeatTransferPage:
 
     def test_renders_with_defaults(self):
         app = run(self.PATH)
-        assert app.title[0].value.startswith("🌡️ Module B")
+        text = header_text(app)
+        assert "Heat Transfer Calculator" in text
+        assert "Module B" in text
 
     def test_conduction_matches_the_hand_calculation(self):
         """Defaults are the 200 mm concrete wall: Q̇ must be 2100 W."""
@@ -322,7 +351,9 @@ class TestDataDashboardPage:
 
     def test_renders_with_the_sample_dataset(self):
         app = run(self.PATH)
-        assert app.title[0].value.startswith("📊 Module C")
+        text = header_text(app)
+        assert "Rock &amp; Fluid Data Dashboard" in text
+        assert "Module C" in text
         assert any("120 rows" in s.value for s in app.success)
 
     def test_shows_summary_statistics(self):

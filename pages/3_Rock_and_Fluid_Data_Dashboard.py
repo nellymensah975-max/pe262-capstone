@@ -22,6 +22,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+import theme
 from dataio import load_csv, prepare
 
 st.set_page_config(
@@ -209,7 +210,8 @@ def render_overview(raw: pd.DataFrame, filtered: pd.DataFrame,
             + ", ".join(f"`{c}` ({n})" for c, n in missing.items())
         )
 
-    st.markdown("#### Filtered data")
+    theme.section("Filtered data", number="C1",
+                  note=f"{len(filtered):,} of {len(raw):,} rows")
     if filtered.empty:
         st.warning(
             "No rows satisfy the current filters. Widen a range in the sidebar."
@@ -230,7 +232,7 @@ def render_statistics(filtered: pd.DataFrame) -> None:
     -------
     None
     """
-    st.markdown("#### Summary statistics")
+    theme.section("Summary statistics", number="C2")
     numeric = filtered.select_dtypes(include="number")
     if numeric.empty:
         st.info("No numeric columns to summarise.")
@@ -284,7 +286,7 @@ def render_charts(filtered: pd.DataFrame) -> None:
     -------
     None
     """
-    st.markdown("#### Charts")
+    theme.section("Charts", number="C3", note="histogram and crossplot")
 
     if filtered.empty:
         st.info("Nothing to plot — no rows survive the current filters.")
@@ -340,6 +342,11 @@ def render_charts(filtered: pd.DataFrame) -> None:
             )
             unit = " (%)" if histogram_column == "Porosity" else ""
             figure.update_layout(
+        template="simple_white",
+        font=dict(family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif", size=12),
+        title_font_size=15,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
                 title=f"Distribution of {histogram_column}",
                 xaxis_title=f"{histogram_column}{unit}",
                 yaxis_title="Number of samples",
@@ -423,6 +430,11 @@ def render_charts(filtered: pd.DataFrame) -> None:
                 )
 
             figure.update_layout(
+        template="simple_white",
+        font=dict(family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif", size=12),
+        title_font_size=15,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
                 title=f"{y_column} versus {x_column}",
                 xaxis_title=x_column + (" (%)" if x_column == "Porosity" else ""),
                 yaxis_title=y_column + (" (mD)" if y_column == "Permeability" else ""),
@@ -525,7 +537,7 @@ def render_download(filtered: pd.DataFrame) -> None:
     -------
     None
     """
-    st.markdown("#### Export")
+    theme.section("Export", number="C4", note="CSV")
     if filtered.empty:
         st.info("Nothing to download — no rows survive the current filters.")
         return
@@ -593,10 +605,15 @@ def main() -> None:
     -------
     None
     """
-    st.title("📊 Module C · Rock & Fluid Data Dashboard")
-    st.markdown(
-        "Upload a core-analysis or fluid-property CSV, screen it with live "
-        "filters, and read it through summary statistics and two charts."
+    theme.inject()
+    theme.page_header(
+        "Rock &amp; Fluid Data Dashboard",
+        lede=(
+            "Upload a core-analysis or fluid-property CSV, screen it with live "
+            "filters, and read it through summary statistics, a distribution "
+            "histogram and a porosity&ndash;permeability crossplot."
+        ),
+        eyebrow="Module C &middot; Data",
     )
 
     with st.sidebar:
@@ -662,13 +679,15 @@ def main() -> None:
     filtered = build_filters(cleaned)
 
     render_overview(cleaned, filtered, notes)
-    st.divider()
     render_statistics(filtered)
-    st.divider()
     render_charts(filtered)
-    st.divider()
     render_download(filtered)
     render_expected_format()
+    theme.footer(
+        "Column names, numeric coercion and the porosity fraction-versus-percent "
+        "check are handled in <code>dataio.py</code>, which is unit-tested "
+        "independently of this page."
+    )
 
 
 main()

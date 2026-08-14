@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+import theme
 from engineering import FLUID_LIBRARY, MATERIAL_LIBRARY, ROUGHNESS_LIBRARY
 
 st.set_page_config(
@@ -36,14 +37,15 @@ def render_hero() -> None:
     -------
     None
     """
-    st.title("Fluid Flow & Heat Transfer Engineering Suite")
-    st.markdown(
-        "**PE 262 Capstone Project** — a working engineering toolkit for "
-        "pipeline hydraulics, thermal analysis and reservoir data screening."
-    )
-    st.markdown(
-        "Every number this app produces comes from an equation you can see, "
-        "with the assumptions stated alongside it. Nothing is a black box."
+    theme.page_header(
+        "Fluid Flow &amp; Heat Transfer Engineering Suite",
+        lede=(
+            "A working toolkit for pipeline hydraulics, thermal analysis and "
+            "reservoir-data screening. Every number this app produces comes "
+            "from an equation you can see on the page, with its assumptions "
+            "and limits of validity stated alongside it. Nothing is a black box."
+        ),
+        eyebrow="PE 262 &middot; Capstone Project",
     )
 
 
@@ -54,38 +56,48 @@ def render_module_cards() -> None:
     -------
     None
     """
-    st.subheader("What's inside")
-    left, middle, right = st.columns(3)
+    theme.section("What's inside", number="01", note="three calculation modules")
+    left, middle, right = st.columns(3, gap="medium")
 
-    with left:
-        with st.container(border=True):
-            st.markdown("### 🔧 Pipe Flow Analyser")
-            st.markdown(
-                "Velocity, Reynolds number, Darcy friction factor and pressure "
-                "drop for a pipe segment. Sweeps flow rate to draw the system "
-                "curve, and exports every point to CSV."
-            )
-            st.caption("Darcy–Weisbach · Colebrook–White · Swamee–Jain")
+    cards = [
+        (
+            left,
+            "Module A",
+            "Pipe Flow Analyser",
+            "Velocity, Reynolds number, Darcy friction factor and pressure drop "
+            "for a pipe segment. Sweeps flow rate to draw the system curve, and "
+            "exports every point to CSV.",
+            "Darcy&ndash;Weisbach &middot; Colebrook&ndash;White &middot; Swamee&ndash;Jain",
+        ),
+        (
+            middle,
+            "Module B",
+            "Heat Transfer Calculator",
+            "Steady conduction through a flat wall, plus transient cooling of a "
+            "body by convection with a live cooling curve and a Biot number "
+            "validity check.",
+            "Fourier&rsquo;s law &middot; Newton&rsquo;s law of cooling",
+        ),
+        (
+            right,
+            "Module C",
+            "Rock &amp; Fluid Data Dashboard",
+            "Upload a core-analysis CSV, screen it with live filters, view "
+            "summary statistics, a porosity histogram and a porosity&ndash;"
+            "permeability crossplot, then download the subset.",
+            "pandas &middot; Plotly &middot; CSV round-trip",
+        ),
+    ]
 
-    with middle:
-        with st.container(border=True):
-            st.markdown("### 🌡️ Heat Transfer Calculator")
+    for column, badge, title, body, meta in cards:
+        with column:
             st.markdown(
-                "Steady conduction through a flat wall, plus transient cooling "
-                "of a body by convection with a live cooling curve and a Biot "
-                "number validity check."
+                f'<div class="pe-card">'
+                f'<span class="pe-badge">{badge}</span>'
+                f"<h4>{title}</h4><p>{body}</p>"
+                f'<div class="pe-meta">{meta}</div></div>',
+                unsafe_allow_html=True,
             )
-            st.caption("Fourier's law · Newton's law of cooling")
-
-    with right:
-        with st.container(border=True):
-            st.markdown("### 📊 Rock & Fluid Data Dashboard")
-            st.markdown(
-                "Upload a core-analysis CSV, screen it with live filters, view "
-                "summary statistics, a porosity histogram and a "
-                "porosity–permeability crossplot, then download the subset."
-            )
-            st.caption("Pandas · Plotly · CSV round-trip")
 
 
 def render_equations() -> None:
@@ -95,7 +107,7 @@ def render_equations() -> None:
     -------
     None
     """
-    st.subheader("Governing equations")
+    theme.section("Governing equations", number="02")
 
     hydraulics, thermal = st.columns(2)
 
@@ -269,20 +281,21 @@ def main() -> None:
     -------
     None
     """
+    theme.inject()
     render_sidebar()
     render_hero()
-    st.divider()
     render_module_cards()
-    st.divider()
     render_equations()
-    st.divider()
+    theme.section("Detail", number="03")
     render_assumptions()
     render_reference_data()
 
-    st.divider()
-    st.caption(
-        "Built with Streamlit · calculations verified against hand-worked "
-        "examples and analytical solutions in `test_engineering.py`."
+    theme.footer(
+        "Built with Streamlit. All calculations are verified against "
+        "hand-worked examples, analytical limits and independent numerical "
+        "solutions &mdash; 130 automated tests in "
+        "<code>test_engineering.py</code> and <code>test_app.py</code>.<br>"
+        "AI assistance is disclosed in <code>AI_USAGE.md</code>."
     )
 
 

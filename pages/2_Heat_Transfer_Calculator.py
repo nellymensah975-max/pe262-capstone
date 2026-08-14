@@ -32,6 +32,7 @@ from engineering import (
     PlaneWall,
     seconds_to_readable,
 )
+import theme
 from ui import apply_preset, seed_defaults
 
 st.set_page_config(
@@ -190,8 +191,7 @@ def render_wall_results(wall: PlaneWall, hot: float, cold: float) -> None:
     heat_flow = wall.heat_flow(hot, cold)
     flux = wall.heat_flux(hot, cold)
 
-    st.divider()
-    st.markdown("#### Results")
+    theme.section("Results", number="B1", note="steady state")
 
     columns = st.columns(4)
     columns[0].metric(
@@ -243,6 +243,11 @@ def render_wall_results(wall: PlaneWall, hot: float, cold: float) -> None:
         )
     )
     figure.update_layout(
+        template="simple_white",
+        font=dict(family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif", size=12),
+        title_font_size=15,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
         title="Temperature profile through the wall",
         xaxis_title="Distance from hot face (mm)",
         yaxis_title="Temperature (°C)",
@@ -583,8 +588,7 @@ def render_cooling_results(body: LumpedBody, initial: float, target: float,
     -------
     None
     """
-    st.divider()
-    st.markdown("#### Results")
+    theme.section("Results", number="B2", note="lumped capacitance")
 
     try:
         time_to_target = body.time_to_temperature(initial, target, ambient)
@@ -677,8 +681,7 @@ def render_cooling_plot(body: LumpedBody, initial: float, target: float,
     -------
     None
     """
-    st.divider()
-    st.markdown("#### Cooling curve")
+    theme.section("Cooling curve", number="B3", note="live")
 
     baseline = max(
         body.time_constant * 5.0,
@@ -764,6 +767,11 @@ def render_cooling_plot(body: LumpedBody, initial: float, target: float,
         )
 
     figure.update_layout(
+        template="simple_white",
+        font=dict(family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif", size=12),
+        title_font_size=15,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
         title="Newton's law of cooling — temperature versus time",
         xaxis_title=f"Time ({unit})",
         yaxis_title="Body temperature (°C)",
@@ -865,11 +873,15 @@ def main() -> None:
     -------
     None
     """
-    st.title("🌡️ Module B · Heat Transfer Calculator")
-    st.markdown(
-        "Steady conduction through a flat wall, and transient cooling of a "
-        "body by convection. Every input is described physically, not just by "
-        "its symbol — hover the **?** beside any field."
+    theme.inject()
+    theme.page_header(
+        "Heat Transfer Calculator",
+        lede=(
+            "Steady conduction through a flat wall, and transient cooling of a "
+            "body by convection. Every input is described physically, not just "
+            "by its symbol &mdash; hover the <strong>?</strong> beside any field."
+        ),
+        eyebrow="Module B &middot; Thermal",
     )
 
     with st.sidebar:
@@ -903,6 +915,10 @@ def main() -> None:
         else:
             render_wall_results(wall, hot, cold)
             render_wall_verification()
+            theme.footer(
+                "Fourier&rsquo;s law for a single homogeneous layer at steady "
+                "state. Verified against the hand-worked example above."
+            )
 
     with cooling_tab:
         st.markdown(
@@ -916,6 +932,10 @@ def main() -> None:
         else:
             render_cooling_results(body, initial, target, ambient)
             render_cooling_verification()
+            theme.footer(
+                "Lumped-capacitance form of Newton&rsquo;s law of cooling. The "
+                "Biot number is checked on every run; radiation is not modelled."
+            )
 
 
 main()

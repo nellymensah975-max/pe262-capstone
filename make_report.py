@@ -36,9 +36,10 @@ A = story.append
 
 A(Paragraph("Developer Report &mdash; Fluid Flow &amp; Heat Transfer Engineering Suite", S["title"]))
 A(Paragraph("PE 262 Capstone Project &nbsp;&bull;&nbsp; Nelly Mensah &nbsp;&bull;&nbsp; August 2026", S["sub"]))
-A(Paragraph("Live app: <font color='#1d4ed8'>&lt;Streamlit Cloud URL&gt;</font> &nbsp;&bull;&nbsp; "
-            "Repository: <font color='#1d4ed8'>github.com/nellymensah975-max/pe262-capstone</font>"
-            " &nbsp;&bull;&nbsp; 130 automated tests passing", S["sub"]))
+A(Paragraph("Live app: <font color='#1d4ed8'>pe262-capstone-bxcnry5sscmappskwc8xrvy.streamlit.app</font>"
+            " &nbsp;&bull;&nbsp; Repository: "
+            "<font color='#1d4ed8'>github.com/nellymensah975-max/pe262-capstone</font>"
+            " &nbsp;&bull;&nbsp; 131 automated tests passing", S["sub"]))
 A(Spacer(1, 3))
 
 # ---------------- Insight ----------------
@@ -123,7 +124,7 @@ A(Paragraph(
     "<font face='Courier'>DataFrame.style</font> silently depends on jinja2, which is not in "
     "<font face='Courier'>requirements.txt</font> and would have crashed Module C on Streamlit Cloud "
     "while working fine locally; and a misplaced keyword argument that was a hard syntax error only "
-    "reachable when the page was executed. Writing 47 interface tests alongside the 83 physics tests was "
+    "reachable when the page was executed. Writing 48 interface tests alongside the 83 physics tests was "
     "the difference between finding those three in an afternoon and finding them in front of a marker.",
     S["b"]))
 

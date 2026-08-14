@@ -6,7 +6,7 @@ A working toolkit for pipeline hydraulics, thermal analysis and reservoir-data
 screening. Every number it produces comes from an equation stated on the page,
 with its assumptions and limits of validity declared alongside.
 
-**Live app:** _<paste your Streamlit Community Cloud URL here after deploying>_  
+**Live app:** <https://pe262-capstone-bxcnry5sscmappskwc8xrvy.streamlit.app/>  
 **Repository:** <https://github.com/nellymensah975-max/pe262-capstone>
 
 ---
@@ -18,7 +18,7 @@ with its assumptions and limits of validity declared alongside.
 | **A** | Pipe Flow Analyser | Velocity, Reynolds number, Darcy friction factor and pressure drop for a pipe segment. Sweeps flow rate to draw the system curve. Exports every point to CSV. |
 | **B** | Heat Transfer Calculator | Steady conduction through a flat wall (Fourier), and transient cooling of a body by convection (Newton) with a live cooling curve and a Biot-number validity check. |
 | **C** | Rock & Fluid Data Dashboard | Upload a core-analysis CSV, screen it with live filters, read it through summary statistics, a porosity histogram and a porosity–permeability crossplot, then download the filtered subset. |
-| **D** | — | Code quality: OOP core library, docstrings throughout, error handling on every input, 130 automated tests, deployment. |
+| **D** | — | Code quality: OOP core library, docstrings throughout, error handling on every input, 131 automated tests, deployment. |
 
 ### Module A — Pipe Flow Analyser
 
@@ -90,7 +90,7 @@ The app opens at <http://localhost:8501>.
 ### Running the tests
 
 ```bash
-pytest -v                              # all 130 tests
+pytest -v                              # all 131 tests
 pytest test_engineering.py -v          # physics only
 pytest test_app.py -v                  # interface only
 python -m doctest engineering.py dataio.py -v   # worked examples in docstrings
@@ -112,6 +112,7 @@ pe262-capstone/
 ├── engineering.py                          Core physics library — Fluid, Pipe, PlaneWall, LumpedBody
 ├── dataio.py                               CSV loading and cleaning for Module C
 ├── ui.py                                   Shared Streamlit helper for preset-driven inputs
+├── theme.py                                Shared stylesheet and page-header helpers
 ├── make_sample_data.py                     Generates the bundled core-analysis dataset
 ├── pages/
 │   ├── 1_Pipe_Flow_Analyser.py             Module A
@@ -120,7 +121,7 @@ pe262-capstone/
 ├── data/
 │   └── sample_core_data.csv                120 synthetic core plugs, three facies
 ├── test_engineering.py                     83 physics tests
-├── test_app.py                             47 interface tests
+├── test_app.py                             48 interface tests
 ├── requirements.txt
 ├── AI_USAGE.md                             AI disclosure, independent verification, corrections
 ├── DEVELOPER_REPORT.md                     Source of the one-page submission PDF
@@ -158,7 +159,7 @@ immediately rather than producing a plausible-looking wrong number later.
 
 ## Verification
 
-All calculations are verified, not assumed. The 130 tests fall into four kinds:
+All calculations are verified, not assumed. The 131 tests fall into four kinds:
 
 1. **Hand-worked examples.** Problems solved on paper, with the arithmetic
    written into the test docstring. The reference hydraulics case (water,
@@ -180,7 +181,7 @@ All calculations are verified, not assumed. The 130 tests fall into four kinds:
 
 ```
 $ pytest -q
-130 passed
+131 passed
 ```
 
 ---

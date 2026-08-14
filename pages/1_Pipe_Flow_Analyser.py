@@ -28,6 +28,7 @@ from engineering import (
     Pipe,
     m3s_to_bpd,
 )
+import theme
 from ui import apply_preset, seed_defaults
 
 st.set_page_config(page_title="Pipe Flow Analyser", page_icon="🔧", layout="wide")
@@ -323,7 +324,8 @@ def render_metrics(results: dict, fluid: Fluid, pipe: Pipe) -> None:
     -------
     None
     """
-    st.subheader("Results at the operating point")
+    theme.section("Results at the operating point", number="A1",
+                  note=f"{fluid.name} &middot; {pipe.diameter * 1000:.0f} mm &times; {pipe.length:.0f} m")
 
     first_row = st.columns(4)
     first_row[0].metric(
@@ -573,6 +575,11 @@ def render_sweep_plot(frame: pd.DataFrame, operating_flow_lps: float,
         )
 
     figure.update_layout(
+        template="simple_white",
+        font=dict(family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif", size=12),
+        title_font_size=15,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
         title=f"{y_column} versus flow rate",
         xaxis_title="Volumetric flow rate Q (L/s)",
         yaxis_title=y_column,
@@ -607,7 +614,7 @@ def render_export(frame: pd.DataFrame, results: dict, fluid: Fluid,
     -------
     None
     """
-    st.subheader("Data and export")
+    theme.section("Data and export", number="A3", note="CSV")
 
     if frame.empty:
         st.info("No sweep data to export — widen the flow-rate range.")
@@ -731,11 +738,16 @@ def main() -> None:
     -------
     None
     """
-    st.title("🔧 Module A · Pipe Flow Analyser")
-    st.markdown(
-        "Steady, single-phase, incompressible flow in a circular pipe, solved "
-        "with the Darcy–Weisbach equation and a Colebrook–White friction "
-        "factor. Set the fluid, geometry and flow rate in the sidebar."
+    theme.inject()
+    theme.page_header(
+        "Pipe Flow Analyser",
+        lede=(
+            "Steady, single-phase, incompressible flow in a circular pipe, "
+            "solved with the Darcy&ndash;Weisbach equation and a "
+            "Colebrook&ndash;White friction factor. Set the fluid, geometry and "
+            "flow rate in the sidebar."
+        ),
+        eyebrow="Module A &middot; Hydraulics",
     )
 
     try:
@@ -768,8 +780,8 @@ def main() -> None:
     render_metrics(results, fluid, pipe)
     render_regime_notes(results, pipe)
 
-    st.divider()
-    st.subheader("System curve")
+    theme.section("System curve", number="A2",
+                  note="pressure drop versus flow rate")
     y_column = st.selectbox(
         "Vertical axis",
         [
@@ -798,9 +810,14 @@ def main() -> None:
         frame, flow_rate * 1000.0, results["pressure_drop_kPa"], y_column
     )
 
-    st.divider()
     render_export(frame, results, fluid, pipe)
     render_worked_check()
+    theme.footer(
+        "Darcy&ndash;Weisbach with an iteratively solved Colebrook&ndash;White "
+        "friction factor; laminar flow uses the exact result "
+        "<code>f = 64/Re</code>. Verified against the hand-worked example above "
+        "and the Moody chart."
+    )
 
 
 main()
